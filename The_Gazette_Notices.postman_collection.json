@@ -1,0 +1,260 @@
+{
+ "info": {
+  "name": "The Gazette (London, Edinburgh, Belfast) - notice search API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "Free public data API of The Gazette, the UK's official public record (London Gazette from 1665, Edinburgh and Belfast Gazettes). For genealogy: naturalisation lists (name, former nationality, occupation, address, date - 1914-1987), deed-poll change-of-name notices, deceased estates, bankruptcies, partnerships, military commissions and honours. Full text of the OCR'd pages is searchable.\n\nNo key. Same URLs as the website with /data.json or /data.feed appended. OCR is imperfect: try spelling and OCR variants (e.g. Schlagbaum / Schlacbaum).\n\nTested 2 Dec 2026 (via a browser; some networks block the host)."
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "https://www.thegazette.co.uk"
+  },
+  {
+   "key": "text",
+   "value": "Einig"
+  },
+  {
+   "key": "start",
+   "value": "1938-01-01"
+  },
+  {
+   "key": "end",
+   "value": "1975-12-31"
+  },
+  {
+   "key": "page_size",
+   "value": "100"
+  },
+  {
+   "key": "page",
+   "value": "1"
+  },
+  {
+   "key": "edition",
+   "value": "London"
+  },
+  {
+   "key": "issue",
+   "value": "38616"
+  },
+  {
+   "key": "page_no",
+   "value": "2475"
+  }
+ ],
+ "item": [
+  {
+   "name": "1 Search notices",
+   "item": [
+    {
+     "name": "Full-text search (JSON)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/all-notices/notice/data.json?text={{text}}&results-page-size={{page_size}}&results-page={{page}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "all-notices",
+        "notice",
+        "data.json"
+       ],
+       "query": [
+        {
+         "key": "text",
+         "value": "{{text}}"
+        },
+        {
+         "key": "results-page-size",
+         "value": "{{page_size}}"
+        },
+        {
+         "key": "results-page",
+         "value": "{{page}}"
+        }
+       ]
+      },
+      "description": "Returns an Atom-style JSON feed: entry[] with id, title (issue/page), published, link[] (incl. page PDF), content (OCR text of the matching notice or page). Tested: Einig = 67 notices."
+     }
+    },
+    {
+     "name": "Full-text search with date range (JSON)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/all-notices/notice/data.json?text={{text}}&start-publish-date={{start}}&end-publish-date={{end}}&results-page-size={{page_size}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "all-notices",
+        "notice",
+        "data.json"
+       ],
+       "query": [
+        {
+         "key": "text",
+         "value": "{{text}}"
+        },
+        {
+         "key": "start-publish-date",
+         "value": "{{start}}"
+        },
+        {
+         "key": "end-publish-date",
+         "value": "{{end}}"
+        },
+        {
+         "key": "results-page-size",
+         "value": "{{page_size}}"
+        }
+       ]
+      },
+      "description": "Narrow to a period, e.g. 1938-1975 for refugee naturalisations and name changes. Tested 2 Dec 2026 (Dwojre 1938-1975 = 1 hit: naturalisation list 16 Jul 1948)."
+     }
+    },
+    {
+     "name": "Full-text search (Atom feed)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/atom+xml"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/all-notices/notice/data.feed?text={{text}}&results-page-size={{page_size}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "all-notices",
+        "notice",
+        "data.feed"
+       ],
+       "query": [
+        {
+         "key": "text",
+         "value": "{{text}}"
+        },
+        {
+         "key": "results-page-size",
+         "value": "{{page_size}}"
+        }
+       ]
+      },
+      "description": "Same search as Atom XML. Tested."
+     }
+    }
+   ]
+  },
+  {
+   "name": "2 Issue pages",
+   "item": [
+    {
+     "name": "Issue page as PDF",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/pdf"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/{{edition}}/issue/{{issue}}/page/{{page_no}}/data.pdf",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "{{edition}}",
+        "issue",
+        "{{issue}}",
+        "page",
+        "{{page_no}}",
+        "data.pdf"
+       ],
+       "query": []
+      },
+      "description": "The printed page image (PDF). edition: London, Edinburgh or Belfast. Tested with London 38616 p.2475 (naturalisation list, 20 May 1949, incl. Machle Einig)."
+     }
+    },
+    {
+     "name": "Issue page (HTML)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "text/html"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/{{edition}}/issue/{{issue}}/page/{{page_no}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "{{edition}}",
+        "issue",
+        "{{issue}}",
+        "page",
+        "{{page_no}}"
+       ],
+       "query": []
+      },
+      "description": "Web view of the page with OCR text. Tested."
+     }
+    }
+   ]
+  },
+  {
+   "name": "3 Website",
+   "item": [
+    {
+     "name": "Search page (HTML)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "text/html"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/all-notices/notice?text={{text}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "all-notices",
+        "notice"
+       ],
+       "query": [
+        {
+         "key": "text",
+         "value": "{{text}}"
+        }
+       ]
+      },
+      "description": "Human view of the same search."
+     }
+    }
+   ]
+  }
+ ]
+}
